@@ -51,7 +51,7 @@ const Admin = () => {
 
       // Estimate storage (rough calculation)
       let totalSize = 0;
-      for (let key in localStorage) {
+      for (const key in localStorage) {
         if (key.startsWith('yanlik_')) {
           totalSize += localStorage[key].length;
         }
