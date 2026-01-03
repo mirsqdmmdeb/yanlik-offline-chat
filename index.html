@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SXHEP649B8"></script>
@@ -14,24 +14,30 @@
     </script>
     
     <!-- Primary Meta Tags -->
-    <title>Yanlik - Yapay Zeka Asistanı</title>
-    <meta name="title" content="Yanlik - Yapay Zeka Asistanı" />
-    <meta name="description" content="Yanlik, tarayıcıda çalışan kişisel yapay zekâ asistan demo projesi. AI, yazılım, trading ve daha fazlası için geliştirildi." />
+    <title>YanlikAI - Offline Yapay Zeka Asistanı</title>
+    <meta name="title" content="YanlikAI - Offline Yapay Zeka Asistanı" />
+    <meta name="description" content="YanlikAI — Tamamen offline çalışan modern yapay zeka asistanı. Cloud yok, API yok. Kodlama, öğrenme ve üretkenlik için geliştirildi." />
     <meta name="author" content="mirsqdmmdevs" />
-    <meta name="keywords" content="yapay zeka, AI asistanı, chat bot, türkçe AI, demo proje, mirsqdmmdevs, offline AI, PWA" />
+    <meta name="keywords" content="yapay zeka, AI asistanı, chat bot, türkçe AI, offline AI, PWA, mirsqdmmdevs, chatgpt alternatifi" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="Turkish" />
+    <meta name="generator" content="Lovable" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://yanliktest.lovable.app/" />
     
     <!-- PWA Meta Tags -->
-    <meta name="application-name" content="Yanlik" />
+    <meta name="application-name" content="YanlikAI" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Yanlik" />
+    <meta name="apple-mobile-web-app-title" content="YanlikAI" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#8b5cf6" />
+    <meta name="theme-color" content="#8b5cf6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0612" media="(prefers-color-scheme: dark)" />
     <meta name="msapplication-TileColor" content="#8b5cf6" />
     <meta name="msapplication-tap-highlight" content="no" />
     <meta name="format-detection" content="telephone=no" />
+    <meta name="color-scheme" content="dark light" />
     
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json" />
@@ -43,31 +49,57 @@
     <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192x192.png" />
     <link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-192x192.png" />
+    <link rel="mask-icon" href="/favicon.svg" color="#8b5cf6" />
     
     <!-- Splash Screens for iOS -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="apple-touch-startup-image" href="/icons/icon-512x512.png" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yanlikai.vercel.app/" />
-    <meta property="og:title" content="Yanlik - Yapay Zeka Asistanı" />
-    <meta property="og:description" content="Yanlik, tarayıcıda çalışan kişisel yapay zekâ asistan demo projesi." />
-    <meta property="og:image" content="https://yanlikai.vercel.app/placeholder.svg" />
+    <meta property="og:url" content="https://yanliktest.lovable.app/" />
+    <meta property="og:title" content="YanlikAI - Offline Yapay Zeka Asistanı" />
+    <meta property="og:description" content="YanlikAI — Tamamen offline çalışan modern yapay zeka asistanı. Kodlama, öğrenme ve üretkenlik için." />
+    <meta property="og:image" content="https://yanliktest.lovable.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="tr_TR" />
-    <meta property="og:site_name" content="Yanlik" />
+    <meta property="og:site_name" content="YanlikAI" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://yanlikai.vercel.app/" />
-    <meta name="twitter:title" content="Yanlik - Yapay Zeka Asistanı" />
-    <meta name="twitter:description" content="Yanlik, tarayıcıda çalışan kişisel yapay zekâ asistan demo projesi." />
-    <meta name="twitter:image" content="https://yanlikai.vercel.app/placeholder.svg" />
+    <meta name="twitter:url" content="https://yanliktest.lovable.app/" />
+    <meta name="twitter:title" content="YanlikAI - Offline Yapay Zeka Asistanı" />
+    <meta name="twitter:description" content="YanlikAI — Tamamen offline çalışan modern yapay zeka asistanı." />
+    <meta name="twitter:image" content="https://yanliktest.lovable.app/og-image.png" />
+    <meta name="twitter:creator" content="@mirsqdmmdevs" />
     
-    <!-- Fonts -->
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "YanlikAI",
+      "description": "Tamamen offline çalışan modern yapay zeka asistanı",
+      "url": "https://yanliktest.lovable.app/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "mirsqdmmdevs"
+      }
+    }
+    </script>
+    
+    <!-- Fonts - Preload for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Service Worker Registration -->
     <script>
@@ -75,12 +107,19 @@
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js')
             .then((registration) => {
-              console.log('Yanlik SW registered:', registration.scope);
+              console.log('YanlikAI SW registered:', registration.scope);
             })
             .catch((error) => {
-              console.log('Yanlik SW registration failed:', error);
+              console.log('YanlikAI SW registration failed:', error);
             });
         });
+      }
+    </script>
+    
+    <!-- Dark mode by default -->
+    <script>
+      if (!localStorage.getItem('theme')) {
+        document.documentElement.classList.add('dark');
       }
     </script>
   </head>

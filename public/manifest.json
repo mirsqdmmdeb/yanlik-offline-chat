@@ -1,14 +1,14 @@
 {
-  "name": "Yanlik - AI Asistanı",
-  "short_name": "Yanlik",
-  "description": "Türkçe AI asistanı - Tamamen offline çalışan yapay zeka. mirsqdmmdevs tarafından oluşturuldu",
+  "name": "YanlikAI - Offline Yapay Zeka",
+  "short_name": "YanlikAI",
+  "description": "YanlikAI — Tamamen offline çalışan modern yapay zeka asistanı. Cloud yok, API yok. mirsqdmmdevs tarafından oluşturuldu.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
+  "background_color": "#0a0612",
   "theme_color": "#8b5cf6",
-  "orientation": "portrait-primary",
-  "categories": ["productivity", "utilities"],
+  "orientation": "any",
+  "categories": ["productivity", "utilities", "lifestyle"],
   "lang": "tr",
   "dir": "ltr",
   "icons": [
@@ -69,17 +69,25 @@
   ],
   "screenshots": [
     {
-      "src": "/placeholder.svg",
-      "sizes": "1280x720",
-      "type": "image/svg+xml",
-      "form_factor": "wide"
+      "src": "/screenshots/chat-desktop.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "YanlikAI Chat Arayüzü"
+    },
+    {
+      "src": "/screenshots/chat-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "YanlikAI Mobil"
     }
   ],
   "shortcuts": [
     {
       "name": "Yeni Sohbet",
       "short_name": "Sohbet",
-      "description": "Yanlik ile yeni bir sohbet başlat",
+      "description": "YanlikAI ile yeni bir sohbet başlat",
       "url": "/chat",
       "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
     },
@@ -89,8 +97,19 @@
       "description": "Uygulama ayarlarını düzenle",
       "url": "/settings",
       "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "SSS",
+      "short_name": "SSS",
+      "description": "Sıkça sorulan sorular",
+      "url": "/faq",
+      "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
     }
   ],
   "related_applications": [],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "id": "com.yanlik.ai",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
 }
