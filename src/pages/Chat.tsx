@@ -235,7 +235,7 @@ const Chat = () => {
     }, thinkingTime);
   };
 
-  const handleVoiceInput = () => {
+  const handleVoiceInput = useCallback(() => {
     if (isListening) {
       stopListening();
     } else {
@@ -256,18 +256,23 @@ const Chat = () => {
         });
       }
     }
-  };
+  }, [isListening, startListening, stopListening, toast]);
 
-  const handleSpeakMessage = (content: string) => {
+  const handleSpeakMessage = useCallback((content: string) => {
     if (isSpeaking) {
       stopSpeaking();
     } else {
       const cleanText = content.replace(/[#*`_\[\]()]/g, '').replace(/\n+/g, '. ');
       speak(cleanText);
     }
-  };
+  }, [isSpeaking, stopSpeaking, speak]);
 
-  const handleAddFavorite = (message: Message) => {
+  const handleAddFavorite = useCallback((message: Message) => {
+    // Note: isFavorite in the body here is the function from useFavorites, not the boolean result
+    // But we need to check if it's already a favorite.
+    // The original code used isFavorite(message.content, message.timestamp)
+    // We can't access the boolean result easily here without recalculating or passing it.
+    // However, isFavorite function is stable if we include it in dependencies.
     if (isFavorite(message.content, message.timestamp)) {
       toast({ title: 'Zaten Favorilerde', description: 'Bu mesaj zaten favorilerinizde.' });
       return;
@@ -276,9 +281,9 @@ const Chat = () => {
     addFavorite({ content: message.content, role: message.role, timestamp: message.timestamp });
     analytics.favoriteAdded();
     toast({ title: 'Favorilere Eklendi', description: 'Mesaj favorilerinize kaydedildi.' });
-  };
+  }, [isFavorite, addFavorite, toast]);
 
-  const handleFeedback = (messageIndex: number, feedback: 'positive' | 'negative') => {
+  const handleFeedback = useCallback((messageIndex: number, feedback: 'positive' | 'negative') => {
     setConversations(prev => prev.map(c => {
       if (c.id === currentConversationId) {
         return {
@@ -289,31 +294,49 @@ const Chat = () => {
       return c;
     }));
     
+    // We need to access messages[messageIndex] here.
+    // Since messages is derived from currentConversation, and currentConversationId is state.
+    // We can use functional update for setConversations, but for logging we need the content.
+    // Accessing 'messages' here makes this function depend on 'messages', which changes when a new message is added.
+    // But it does NOT change when typing (input changes).
+    // Wait, 'messages' is const messages = currentConversation?.messages || [];
+    // If we type, 'Chat' re-renders. 'messages' array is recreated?
+    // currentConversation = conversations.find(...)
+    // conversations is state. If state hasn't changed, currentConversation is same object.
+    // So messages is same array.
+    // So 'messages' dependency is stable during typing.
+
     const feedbackData = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
-    feedbackData.push({
-      messageContent: messages[messageIndex].content.substring(0, 100),
-      feedback,
-      timestamp: new Date().toISOString(),
-    });
-    localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackData));
+    // Use the message from the current scope.
+    // But we can't access it inside setConversations callback easily if we want to be safe.
+    // Actually we can just use 'messages' from scope because we declared it as dependency.
+
+    if (messages[messageIndex]) {
+        feedbackData.push({
+        messageContent: messages[messageIndex].content.substring(0, 100),
+        feedback,
+        timestamp: new Date().toISOString(),
+        });
+        localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackData));
+    }
     
     toast({
       title: feedback === 'positive' ? '👍 Teşekkürler!' : '👎 Geri bildirim alındı',
       description: feedback === 'positive' ? 'Olumlu geri bildiriminiz için teşekkürler.' : 'Daha iyi olmak için çalışacağız.',
     });
-  };
+  }, [currentConversationId, messages, toast]);
 
-  const handleCopyMessage = (content: string, index: number) => {
+  const handleCopyMessage = useCallback((content: string, index: number) => {
     navigator.clipboard.writeText(content);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
     toast({ title: 'Kopyalandı', description: 'Mesaj panoya kopyalandı.' });
-  };
+  }, [toast]);
 
-  const handleReportAbuse = (message: Message) => {
+  const handleReportAbuse = useCallback((message: Message) => {
     setReportingMessage(message);
     setShowAbuseReport(true);
-  };
+  }, []);
 
   const clearChat = () => {
     if (!currentConversationId) return;
