@@ -1,0 +1,161 @@
+
+> vite_react_shadcn_ts@0.0.0 lint /app
+> eslint .
+
+
+/app/src/components/MessageRenderer.tsx
+   73:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   86:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   87:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   88:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   89:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   90:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   91:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   92:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   93:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   98:27  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  103:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  108:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  111:22  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/src/components/ThemeSelector.tsx
+  65:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/src/components/ui/badge.tsx
+  29:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/components/ui/button.tsx
+  47:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/components/ui/command.tsx
+  24:11  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+/app/src/components/ui/form.tsx
+  129:10  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/components/ui/navigation-menu.tsx
+  111:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/components/ui/sidebar.tsx
+  636:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/components/ui/sonner.tsx
+  27:19  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/components/ui/textarea.tsx
+  5:18  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+/app/src/components/ui/toggle.tsx
+  37:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/contexts/AuthContext.tsx
+  164:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/contexts/ChatContext.tsx
+  219:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/contexts/ThemeContext.tsx
+  78:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/app/src/hooks/useConversations.ts
+  29:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  33:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/src/hooks/useFavorites.ts
+  22:37  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/src/hooks/useFileReader.ts
+   42:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  120:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/src/hooks/usePWA.ts
+  19:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  28:87  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/src/hooks/useVoiceChat.ts
+   27:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   59:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   59:79  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   77:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   83:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  143:21  error  Unnecessary escape character: \[          no-useless-escape
+
+/app/src/lib/advancedAI.ts
+  7:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  8:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/src/lib/analytics.ts
+  4:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  5:16  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/src/lib/chatResponses.ts
+   29:9     error  'cleaned' is never reassigned. Use 'const' instead  prefer-const
+   62:16    error  Unnecessary escape character: \+                    no-useless-escape
+   62:20    error  Unnecessary escape character: \*                    no-useless-escape
+   62:22    error  Unnecessary escape character: \/                    no-useless-escape
+   62:27    error  Unnecessary escape character: \^                    no-useless-escape
+   62:43    error  Unnecessary escape character: \+                    no-useless-escape
+   62:47    error  Unnecessary escape character: \*                    no-useless-escape
+   62:49    error  Unnecessary escape character: \/                    no-useless-escape
+   62:54    error  Unnecessary escape character: \^                    no-useless-escape
+   62:56    error  Unnecessary escape character: \.                    no-useless-escape
+   63:28    error  Unnecessary escape character: \/                    no-useless-escape
+   63:33    error  Unnecessary escape character: \^                    no-useless-escape
+   64:19    error  Unnecessary escape character: \+                    no-useless-escape
+   64:23    error  Unnecessary escape character: \*                    no-useless-escape
+   64:25    error  Unnecessary escape character: \/                    no-useless-escape
+   65:23    error  Unnecessary escape character: \/                    no-useless-escape
+   65:28    error  Unnecessary escape character: \^                    no-useless-escape
+  101:17    error  Unnecessary escape character: \+                    no-useless-escape
+  101:21    error  Unnecessary escape character: \*                    no-useless-escape
+  101:23    error  Unnecessary escape character: \/                    no-useless-escape
+  101:28    error  Unnecessary escape character: \^                    no-useless-escape
+  255:1931  error  Unnecessary escape character: \"                    no-useless-escape
+  255:1933  error  Unnecessary escape character: \"                    no-useless-escape
+  255:1935  error  Unnecessary escape character: \"                    no-useless-escape
+  255:1973  error  Unnecessary escape character: \"                    no-useless-escape
+  255:1975  error  Unnecessary escape character: \"                    no-useless-escape
+  255:1977  error  Unnecessary escape character: \"                    no-useless-escape
+
+/app/src/lib/dataExport.ts
+  10:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  11:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  12:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  21:34  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/src/lib/gpt6Engine.ts
+  342:9   error  'cleaned' is never reassigned. Use 'const' instead      prefer-const
+  810:16  error  Unnecessary escape character: \+                        no-useless-escape
+  810:20  error  Unnecessary escape character: \*                        no-useless-escape
+  810:22  error  Unnecessary escape character: \/                        no-useless-escape
+  810:27  error  Unnecessary escape character: \^                        no-useless-escape
+  810:43  error  Unnecessary escape character: \+                        no-useless-escape
+  810:47  error  Unnecessary escape character: \*                        no-useless-escape
+  810:49  error  Unnecessary escape character: \/                        no-useless-escape
+  810:54  error  Unnecessary escape character: \^                        no-useless-escape
+  810:56  error  Unnecessary escape character: \.                        no-useless-escape
+  832:73  error  Unnecessary escape character: \'                        no-useless-escape
+  833:54  error  Unnecessary escape character: \'                        no-useless-escape
+  935:7   error  'contextHint' is never reassigned. Use 'const' instead  prefer-const
+
+/app/src/pages/Admin.tsx
+  54:16  error  'key' is never reassigned. Use 'const' instead  prefer-const
+
+/app/src/pages/Chat.tsx
+   74:9   warning  The 'messages' logical expression could make the dependencies of useEffect Hook (at line 154) change on every render. To fix this, wrap the initialization of 'messages' in its own useMemo() Hook  react-hooks/exhaustive-deps
+  232:50  error    Unnecessary escape character: \[                                                                                                                                                                    no-useless-escape
+  265:47  error    Unnecessary escape character: \[                                                                                                                                                                    no-useless-escape
+
+/app/src/pages/Settings.tsx
+  130:87  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  150:97  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  186:93  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/app/tailwind.config.ts
+  148:13  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+✖ 96 problems (85 errors, 11 warnings)
+  4 errors and 0 warnings potentially fixable with the `--fix` option.
+
+ ELIFECYCLE  Command failed with exit code 1.
