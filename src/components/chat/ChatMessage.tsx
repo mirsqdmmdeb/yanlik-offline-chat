@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { User, Bot, Copy, Check, Star, Volume2, VolumeX, ThumbsUp, ThumbsDown, Flag, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -27,7 +27,13 @@ interface ChatMessageProps {
   onRegenerate?: () => void;
 }
 
-const ChatMessage = ({
+const formatTime = (date: Date) => {
+  return new Date(date).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+};
+
+// Performance Optimization: Use React.memo to prevent re-renders when parent state (e.g. chat input) changes
+// but the message props remain the same. This significantly improves typing performance.
+const ChatMessage = memo(({
   message,
   index,
   isLastAssistant,
@@ -43,10 +49,6 @@ const ChatMessage = ({
 }: ChatMessageProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const isUser = message.role === 'user';
-
-  const formatTime = (date: Date) => {
-    return new Date(date).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-  };
 
   return (
     <div
@@ -214,6 +216,8 @@ const ChatMessage = ({
       </div>
     </div>
   );
-};
+});
+
+ChatMessage.displayName = 'ChatMessage';
 
 export default ChatMessage;
