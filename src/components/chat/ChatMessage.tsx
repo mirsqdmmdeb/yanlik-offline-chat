@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { User, Bot, Copy, Check, Star, Volume2, VolumeX, ThumbsUp, ThumbsDown, Flag, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -216,4 +216,4 @@ const ChatMessage = ({
   );
 };
 
-export default ChatMessage;
+export default memo(ChatMessage);
