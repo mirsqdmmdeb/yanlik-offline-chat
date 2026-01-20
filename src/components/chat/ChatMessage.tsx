@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { User, Bot, Copy, Check, Star, Volume2, VolumeX, ThumbsUp, ThumbsDown, Flag, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -18,7 +18,7 @@ interface ChatMessageProps {
   isLastAssistant?: boolean;
   isFavorite: boolean;
   isSpeaking: boolean;
-  copiedIndex: number | null;
+  isCopied: boolean;
   onCopy: (content: string, index: number) => void;
   onAddFavorite: (message: Message) => void;
   onSpeak: (content: string) => void;
@@ -27,13 +27,13 @@ interface ChatMessageProps {
   onRegenerate?: () => void;
 }
 
-const ChatMessage = ({
+const ChatMessage = memo(({
   message,
   index,
   isLastAssistant,
   isFavorite,
   isSpeaking,
-  copiedIndex,
+  isCopied,
   onCopy,
   onAddFavorite,
   onSpeak,
@@ -114,7 +114,7 @@ const ChatMessage = ({
             onClick={() => onCopy(message.content, index)}
             title="Kopyala"
           >
-            {copiedIndex === index ? (
+            {isCopied ? (
               <Check className="h-3 w-3 text-green-500" />
             ) : (
               <Copy className="h-3 w-3" />
@@ -214,6 +214,8 @@ const ChatMessage = ({
       </div>
     </div>
   );
-};
+});
+
+ChatMessage.displayName = 'ChatMessage';
 
 export default ChatMessage;
