@@ -1,9 +1,8 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { getChatResponse } from '@/lib/chatResponses';
-import { getAdvancedAIResponse } from '@/lib/advancedAI';
 import { getGPT6Response } from '@/lib/gpt6Engine';
 import { useToast } from '@/hooks/use-toast';
 import { useVoiceChat } from '@/hooks/useVoiceChat';
@@ -20,6 +19,7 @@ import ChatMessage from '@/components/chat/ChatMessage';
 import ChatInput from '@/components/chat/ChatInput';
 import TypingIndicator from '@/components/chat/TypingIndicator';
 import WelcomeScreen from '@/components/chat/WelcomeScreen';
+import FileUploadDialog from '@/components/chat/FileUploadDialog';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -58,6 +58,7 @@ const Chat = () => {
   const [showFavorites, setShowFavorites] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [showAbuseReport, setShowAbuseReport] = useState(false);
+  const [showFileUpload, setShowFileUpload] = useState(false);
   const [reportingMessage, setReportingMessage] = useState<Message | null>(null);
   const [sensitiveWarning, setSensitiveWarning] = useState<string | null>(null);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
@@ -159,13 +160,29 @@ const Chat = () => {
       title: 'Yeni Sohbet',
       messages: [{
         role: 'assistant',
-        content: '## 👋 Merhaba! Ben YanlikAI\n\nTamamen tarayıcınızda çalışan gelişmiş yapay zeka. Cloud/API yok, internet gerekmez!\n\n**🌟 Öne Çıkan Yetenekler:**\n- 🇹🇷 **Türkiye & 81 İl** bilgisi\n- 🧮 **Hesap Makinesi** (matematiksel işlemler)\n- ⏰ **Saat/Tarih/Kronometre**\n- 💪 **Motivasyon** sözleri\n- 💻 **Programlama** (400+ kategori bilgi)\n\n*Ctrl+K: Arama | Ctrl+F: Favoriler*\n\n_Üretici: mirsqdmmdevs_',
+        content: '## 👋 Merhaba! Ben YanlikAI\n\nTamamen tarayıcınızda çalışan gelişmiş yapay zeka. Cloud/API yok, internet gerekmez!\n\n**🌟 Öne Çıkan Yetenekler:**\n- 🇹🇷 **Türkiye & 81 İl** bilgisi\n- 🧮 **Hesap Makinesi** (matematiksel işlemler)\n- ⏰ **Saat/Tarih/Kronometre**\n- 💪 **Motivasyon** sözleri\n- 💻 **Programlama** (400+ kategori bilgi)\n- 📄 **PDF/Dosya Okuma** (dosya yükle butonu)\n\n*Ctrl+K: Arama | Ctrl+F: Favoriler*\n\n_Üretici: mirsqdmmdevs_',
         timestamp: new Date()
       }],
       updatedAt: new Date()
     };
     setConversations(prev => [newConv, ...prev]);
     setCurrentConversationId(newConv.id);
+  };
+
+  const handleFileProcessed = (content: string, fileName: string) => {
+    const truncatedContent = content.length > 3000 
+      ? content.slice(0, 3000) + '\n\n[... içerik kısaltıldı ...]'
+      : content;
+    
+    setInput(prev => {
+      const prefix = prev.trim() ? prev + '\n\n' : '';
+      return `${prefix}📄 **Dosya: ${fileName}**\n\n\`\`\`\n${truncatedContent}\n\`\`\`\n\nBu dosya hakkında ne sormak istersiniz?`;
+    });
+    
+    toast({
+      title: '📄 Dosya Eklendi',
+      description: `${fileName} içeriği mesaja eklendi.`,
+    });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -439,12 +456,18 @@ const Chat = () => {
           onSubmit={handleSubmit}
           onVoiceInput={handleVoiceInput}
           onToggleAutoSpeak={() => setAutoSpeak(!autoSpeak)}
+          onFileUpload={() => setShowFileUpload(true)}
         />
       </div>
 
       {/* Modals */}
       <FavoritesPanel isOpen={showFavorites} onClose={() => setShowFavorites(false)} />
       <SearchDialog isOpen={showSearch} onClose={() => setShowSearch(false)} messages={messages} />
+      <FileUploadDialog
+        open={showFileUpload}
+        onOpenChange={setShowFileUpload}
+        onFileProcessed={handleFileProcessed}
+      />
       <AbuseReportDialog
         open={showAbuseReport}
         onOpenChange={(open) => {
