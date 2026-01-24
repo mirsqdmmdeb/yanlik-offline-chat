@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
-import { ArrowLeft, User, Trash2, Cookie, Shield, Download, Eye, Type, Accessibility, Database, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, User, Trash2, Cookie, Shield, Download, Eye, Type, Accessibility, Database, AlertTriangle, Settings as SettingsIcon, Palette, Bell, Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { useAccessibility } from '@/hooks/useAccessibility';
@@ -108,489 +108,442 @@ const Settings = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background p-4">
-      <div className="mx-auto max-w-2xl">
-        <Button variant="ghost" onClick={() => navigate('/chat')} className="mb-4">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Geri
-        </Button>
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 -left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-1/4 -right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-cyan-500/5 rounded-full blur-3xl animate-pulse-glow" />
+      </div>
 
-        <h1 className="mb-6 text-3xl font-bold">Ayarlar</h1>
+      <div className="relative z-10 p-4">
+        <div className="mx-auto max-w-2xl">
+          <Button 
+            variant="ghost" 
+            onClick={() => navigate('/chat')} 
+            className="mb-6 hover:bg-primary/10 transition-all duration-300 animate-fade-in"
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Geri
+          </Button>
 
-        <div className="space-y-4">
-          {/* Görünüm */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Görünüm</CardTitle>
-              <CardDescription>Uygulama görünümünü özelleştirin</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-2">
-                <Label>Tema</Label>
-                <RadioGroup value={theme} onValueChange={(value) => setTheme(value as any)}>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="light" id="light" />
-                    <Label htmlFor="light">Açık</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="dark" id="dark" />
-                    <Label htmlFor="dark">Koyu</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="auto" id="auto" />
-                    <Label htmlFor="auto">Otomatik</Label>
-                  </div>
-                </RadioGroup>
-              </div>
+          {/* Header */}
+          <div className="flex items-center gap-4 mb-8 animate-fade-in">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary via-primary/80 to-purple-600 flex items-center justify-center shadow-lg shadow-primary/25 animate-pulse-glow">
+              <SettingsIcon className="w-8 h-8 text-white" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">Ayarlar</h1>
+              <p className="text-muted-foreground">Yanlik deneyiminizi özelleştirin</p>
+            </div>
+          </div>
 
-              <Separator />
-
-              <div className="space-y-2">
-                <Label>Renk Teması</Label>
-                <RadioGroup value={colorTheme} onValueChange={(value) => setColorTheme(value as any)}>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="default" id="default" />
-                    <Label htmlFor="default">Varsayılan</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="ocean" id="ocean" />
-                    <Label htmlFor="ocean">🌊 Okyanus</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="purple" id="purple" />
-                    <Label htmlFor="purple">💜 Mor Rüya</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="forest" id="forest" />
-                    <Label htmlFor="forest">🌲 Orman</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="sunset" id="sunset" />
-                    <Label htmlFor="sunset">🌅 Gün Batımı</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="rose" id="rose" />
-                    <Label htmlFor="rose">🌹 Pembe</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="midnight" id="midnight" />
-                    <Label htmlFor="midnight">🌙 Gece Mavisi</Label>
-                  </div>
-                </RadioGroup>
-              </div>
-
-              <Separator />
-
-              <div className="space-y-2">
-                <Label>Yazı Boyutu</Label>
-                <RadioGroup value={fontSize} onValueChange={(value) => setFontSize(value as any)}>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="small" id="small" />
-                    <Label htmlFor="small">Küçük</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="medium" id="medium" />
-                    <Label htmlFor="medium">Orta</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="large" id="large" />
-                    <Label htmlFor="large">Büyük</Label>
-                  </div>
-                </RadioGroup>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Erişilebilirlik */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Accessibility className="w-5 h-5" />
-                Erişilebilirlik
-              </CardTitle>
-              <CardDescription>Görme ve okuma kolaylıkları için ayarlar</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label htmlFor="highContrast" className="flex items-center gap-2">
-                    <Eye className="w-4 h-4" />
-                    Yüksek Kontrast
-                  </Label>
-                  <p className="text-xs text-muted-foreground">Renk körleri için optimize edilmiş görünüm</p>
+          <div className="space-y-6">
+            {/* Görünüm */}
+            <Card className="bg-card/60 backdrop-blur-xl border-border/50 shadow-xl animate-scale-in hover:shadow-2xl transition-all duration-300">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Palette className="w-5 h-5 text-primary" />
+                  Görünüm
+                </CardTitle>
+                <CardDescription>Uygulama görünümünü özelleştirin</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-3">
+                  <Label className="text-sm font-medium">Tema</Label>
+                  <RadioGroup value={theme} onValueChange={(value) => setTheme(value as any)} className="grid grid-cols-3 gap-3">
+                    {[
+                      { value: 'light', label: '☀️ Açık' },
+                      { value: 'dark', label: '🌙 Koyu' },
+                      { value: 'auto', label: '🔄 Otomatik' },
+                    ].map((option) => (
+                      <Label
+                        key={option.value}
+                        htmlFor={option.value}
+                        className={`flex items-center justify-center p-3 rounded-xl border-2 cursor-pointer transition-all duration-300 ${
+                          theme === option.value 
+                            ? 'border-primary bg-primary/10 shadow-lg shadow-primary/20' 
+                            : 'border-border/50 hover:border-primary/50 hover:bg-primary/5'
+                        }`}
+                      >
+                        <RadioGroupItem value={option.value} id={option.value} className="sr-only" />
+                        <span className="text-sm font-medium">{option.label}</span>
+                      </Label>
+                    ))}
+                  </RadioGroup>
                 </div>
-                <Switch
-                  id="highContrast"
-                  checked={accessibilitySettings.highContrast}
-                  onCheckedChange={(value) => updateAccessibility('highContrast', value)}
-                />
-              </div>
-              <Separator />
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label htmlFor="dyslexicFont" className="flex items-center gap-2">
-                    <Type className="w-4 h-4" />
-                    Disleksi Fontu
-                  </Label>
-                  <p className="text-xs text-muted-foreground">Disleksi olanlar için özel okunabilir yazı tipi</p>
+
+                <Separator className="bg-border/50" />
+
+                <div className="space-y-3">
+                  <Label className="text-sm font-medium">Renk Teması</Label>
+                  <RadioGroup value={colorTheme} onValueChange={(value) => setColorTheme(value as any)} className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    {[
+                      { value: 'default', label: '💎 Varsayılan' },
+                      { value: 'ocean', label: '🌊 Okyanus' },
+                      { value: 'purple', label: '💜 Mor Rüya' },
+                      { value: 'forest', label: '🌲 Orman' },
+                      { value: 'sunset', label: '🌅 Gün Batımı' },
+                      { value: 'rose', label: '🌹 Pembe' },
+                      { value: 'midnight', label: '🌙 Gece Mavisi' },
+                    ].map((option) => (
+                      <Label
+                        key={option.value}
+                        htmlFor={`color-${option.value}`}
+                        className={`flex items-center justify-center p-2.5 rounded-lg border-2 cursor-pointer transition-all duration-300 text-xs ${
+                          colorTheme === option.value 
+                            ? 'border-primary bg-primary/10 shadow-lg shadow-primary/20' 
+                            : 'border-border/50 hover:border-primary/50 hover:bg-primary/5'
+                        }`}
+                      >
+                        <RadioGroupItem value={option.value} id={`color-${option.value}`} className="sr-only" />
+                        <span>{option.label}</span>
+                      </Label>
+                    ))}
+                  </RadioGroup>
                 </div>
-                <Switch
-                  id="dyslexicFont"
-                  checked={accessibilitySettings.dyslexicFont}
-                  onCheckedChange={(value) => updateAccessibility('dyslexicFont', value)}
-                />
-              </div>
-              <Separator />
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label htmlFor="reducedMotion">Azaltılmış Hareket</Label>
-                  <p className="text-xs text-muted-foreground">Animasyonları ve geçişleri azalt</p>
+
+                <Separator className="bg-border/50" />
+
+                <div className="space-y-3">
+                  <Label className="text-sm font-medium">Yazı Boyutu</Label>
+                  <RadioGroup value={fontSize} onValueChange={(value) => setFontSize(value as any)} className="grid grid-cols-3 gap-3">
+                    {[
+                      { value: 'small', label: 'Küçük', size: 'text-xs' },
+                      { value: 'medium', label: 'Orta', size: 'text-sm' },
+                      { value: 'large', label: 'Büyük', size: 'text-base' },
+                    ].map((option) => (
+                      <Label
+                        key={option.value}
+                        htmlFor={`size-${option.value}`}
+                        className={`flex items-center justify-center p-3 rounded-xl border-2 cursor-pointer transition-all duration-300 ${
+                          fontSize === option.value 
+                            ? 'border-primary bg-primary/10 shadow-lg shadow-primary/20' 
+                            : 'border-border/50 hover:border-primary/50 hover:bg-primary/5'
+                        }`}
+                      >
+                        <RadioGroupItem value={option.value} id={`size-${option.value}`} className="sr-only" />
+                        <span className={`font-medium ${option.size}`}>{option.label}</span>
+                      </Label>
+                    ))}
+                  </RadioGroup>
                 </div>
-                <Switch
-                  id="reducedMotion"
-                  checked={accessibilitySettings.reducedMotion}
-                  onCheckedChange={(value) => updateAccessibility('reducedMotion', value)}
-                />
-              </div>
-              <Separator />
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label htmlFor="largeText">Büyük Metin</Label>
-                  <p className="text-xs text-muted-foreground">Tüm metinleri daha büyük göster</p>
-                </div>
-                <Switch
-                  id="largeText"
-                  checked={accessibilitySettings.largeText}
-                  onCheckedChange={(value) => updateAccessibility('largeText', value)}
-                />
-              </div>
-              <Button variant="outline" size="sm" onClick={resetAccessibility} className="mt-2">
-                Erişilebilirlik Ayarlarını Sıfırla
-              </Button>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
 
-          {/* Bildirimler */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Bildirimler</CardTitle>
-              <CardDescription>Bildirim tercihlerinizi yönetin</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="notifications">Bildirimleri Etkinleştir</Label>
-                <Switch
-                  id="notifications"
-                  checked={notifications}
-                  onCheckedChange={setNotifications}
-                />
-              </div>
-              <div className="flex items-center justify-between">
-                <Label htmlFor="sound">Ses Bildirimleri</Label>
-                <Switch id="sound" checked={soundEnabled} onCheckedChange={setSoundEnabled} />
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Genel */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Genel</CardTitle>
-              <CardDescription>Genel uygulama ayarları</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="autosave">Otomatik Kaydetme</Label>
-                <Switch id="autosave" checked={autoSave} onCheckedChange={setAutoSave} />
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Hesap Bilgileri */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <User className="w-5 h-5" />
-                Hesap Bilgileri
-              </CardTitle>
-              <CardDescription>Kullanıcı hesabı ve profil bilgileri</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="p-4 bg-secondary/50 rounded-lg space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Kullanıcı Adı:</span>
-                  <span className="font-semibold">{user?.username}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Hesap Türü:</span>
-                  <span className="font-semibold">{user?.isAdmin ? '👑 Admin' : '👤 Kullanıcı'}</span>
-                </div>
-              </div>
-
-              <Separator />
-
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button variant="destructive" className="w-full">
-                    <Trash2 className="mr-2 h-4 w-4" />
-                    Hesabı Sil
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Hesabınızı silmek istediğinizden emin misiniz?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      Bu işlem geri alınamaz. Tüm verileriniz, sohbet geçmişiniz ve ayarlarınız kalıcı olarak silinecektir.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>İptal</AlertDialogCancel>
-                    <AlertDialogAction
-                      onClick={async () => {
-                        await deleteAccount();
-                        toast({
-                          title: "Hesap silindi",
-                          description: "Hesabınız başarıyla silindi.",
-                        });
-                        navigate('/');
-                      }}
-                      className="bg-destructive hover:bg-destructive/90"
-                    >
-                      Evet, Sil
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </CardContent>
-          </Card>
-
-          {/* Çerez ve Gizlilik */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Cookie className="w-5 h-5" />
-                Çerez ve Gizlilik
-              </CardTitle>
-              <CardDescription>KVKK ve GDPR uyumlu çerez tercihleri</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="p-4 bg-secondary/50 rounded-lg space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Shield className="w-4 h-4 text-muted-foreground" />
-                    <span className="text-sm">Analitik Çerezleri</span>
+            {/* Erişilebilirlik */}
+            <Card className="bg-card/60 backdrop-blur-xl border-border/50 shadow-xl animate-scale-in hover:shadow-2xl transition-all duration-300" style={{ animationDelay: '0.1s' }}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Accessibility className="w-5 h-5 text-primary" />
+                  Erişilebilirlik
+                </CardTitle>
+                <CardDescription>Görme ve okuma kolaylıkları için ayarlar</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {[
+                  { id: 'highContrast', icon: Eye, label: 'Yüksek Kontrast', desc: 'Renk körleri için optimize edilmiş görünüm', value: accessibilitySettings.highContrast },
+                  { id: 'dyslexicFont', icon: Type, label: 'Disleksi Fontu', desc: 'Disleksi olanlar için özel okunabilir yazı tipi', value: accessibilitySettings.dyslexicFont },
+                  { id: 'reducedMotion', icon: Sparkles, label: 'Azaltılmış Hareket', desc: 'Animasyonları ve geçişleri azalt', value: accessibilitySettings.reducedMotion },
+                  { id: 'largeText', icon: Type, label: 'Büyük Metin', desc: 'Tüm metinleri daha büyük göster', value: accessibilitySettings.largeText },
+                ].map((item, idx) => (
+                  <div key={item.id}>
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-secondary/30 hover:bg-secondary/50 transition-all duration-300">
+                      <div className="space-y-0.5">
+                        <Label htmlFor={item.id} className="flex items-center gap-2 cursor-pointer">
+                          <item.icon className="w-4 h-4 text-primary" />
+                          {item.label}
+                        </Label>
+                        <p className="text-xs text-muted-foreground">{item.desc}</p>
+                      </div>
+                      <Switch
+                        id={item.id}
+                        checked={item.value}
+                        onCheckedChange={(value) => updateAccessibility(item.id as any, value)}
+                      />
+                    </div>
+                    {idx < 3 && <Separator className="bg-border/30 my-2" />}
                   </div>
-                  <span className={`text-sm font-medium ${cookieConsent === 'accepted' ? 'text-green-500' : 'text-muted-foreground'}`}>
-                    {cookieConsent === 'accepted' ? 'Kabul Edildi' : cookieConsent === 'rejected' ? 'Reddedildi' : 'Belirlenmedi'}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Bu site, deneyiminizi geliştirmek için Google Analytics kullanmaktadır. Verileriniz anonim olarak işlenir.
-                </p>
-              </div>
-              
-              <div className="flex gap-2">
-                <Button
-                  variant={cookieConsent === 'accepted' ? 'default' : 'outline'}
-                  className="flex-1"
-                  onClick={() => {
-                    localStorage.setItem('cookie-consent', 'accepted');
-                    setCookieConsent('accepted');
-                    toast({
-                      title: "Tercih Kaydedildi",
-                      description: "Analitik çerezleri etkinleştirildi.",
-                    });
-                    setTimeout(() => window.location.reload(), 500);
-                  }}
-                >
-                  Kabul Et
+                ))}
+                <Button variant="outline" size="sm" onClick={resetAccessibility} className="w-full mt-4 hover:bg-primary/10 transition-all duration-300">
+                  Erişilebilirlik Ayarlarını Sıfırla
                 </Button>
-                <Button
-                  variant={cookieConsent === 'rejected' ? 'destructive' : 'outline'}
-                  className="flex-1"
-                  onClick={() => {
-                    localStorage.setItem('cookie-consent', 'rejected');
-                    setCookieConsent('rejected');
-                    toast({
-                      title: "Tercih Kaydedildi",
-                      description: "Analitik çerezleri devre dışı bırakıldı.",
-                    });
-                  }}
-                >
-                  Reddet
-                </Button>
-              </div>
+              </CardContent>
+            </Card>
 
-              <Separator />
-
-              {/* IP Masking */}
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label htmlFor="ipMasking" className="flex items-center gap-2">
-                    <Shield className="w-4 h-4" />
-                    IP Adresi Gizleme
-                  </Label>
-                  <p className="text-xs text-muted-foreground">Google Analytics'e IP adresiniz gönderilmez</p>
+            {/* Bildirimler */}
+            <Card className="bg-card/60 backdrop-blur-xl border-border/50 shadow-xl animate-scale-in hover:shadow-2xl transition-all duration-300" style={{ animationDelay: '0.2s' }}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Bell className="w-5 h-5 text-primary" />
+                  Bildirimler
+                </CardTitle>
+                <CardDescription>Bildirim tercihlerinizi yönetin</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-secondary/30 hover:bg-secondary/50 transition-all duration-300">
+                  <Label htmlFor="notifications" className="cursor-pointer">Bildirimleri Etkinleştir</Label>
+                  <Switch id="notifications" checked={notifications} onCheckedChange={setNotifications} />
                 </div>
-                <Switch
-                  id="ipMasking"
-                  checked={ipMasking}
-                  onCheckedChange={setIpMasking}
-                />
-              </div>
-
-              {/* Anonymous Mode */}
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label htmlFor="anonymousMode">Anonim Analiz Modu</Label>
-                  <p className="text-xs text-muted-foreground">Hiçbir kişisel veri toplamadan sadece teknik hata takibi</p>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-secondary/30 hover:bg-secondary/50 transition-all duration-300">
+                  <Label htmlFor="sound" className="cursor-pointer">Ses Bildirimleri</Label>
+                  <Switch id="sound" checked={soundEnabled} onCheckedChange={setSoundEnabled} />
                 </div>
-                <Switch
-                  id="anonymousMode"
-                  checked={anonymousMode}
-                  onCheckedChange={setAnonymousMode}
-                />
-              </div>
-              
-              <Button
-                variant="ghost"
-                size="sm"
-                className="w-full text-muted-foreground"
-                onClick={() => navigate('/privacy')}
-              >
-                Gizlilik Politikasını Görüntüle
-              </Button>
-            </CardContent>
-          </Card>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-secondary/30 hover:bg-secondary/50 transition-all duration-300">
+                  <Label htmlFor="autosave" className="cursor-pointer">Otomatik Kaydetme</Label>
+                  <Switch id="autosave" checked={autoSave} onCheckedChange={setAutoSave} />
+                </div>
+              </CardContent>
+            </Card>
 
-          {/* KVKK/GDPR Veri Yönetimi */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Database className="w-5 h-5" />
-                KVKK/GDPR Veri Yönetimi
-              </CardTitle>
-              <CardDescription>Kişisel verilerinizi yönetin ve dışa aktarın</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg space-y-2">
-                <p className="text-sm font-medium">📋 Veri Yerelliği Garantisi</p>
-                <p className="text-xs text-muted-foreground">
-                  Tüm verileriniz yalnızca cihazınızda (IndexedDB ve LocalStorage) saklanır. 
-                  Hiçbir veri sunuculara gönderilmez veya bulutta depolanmaz.
-                </p>
-              </div>
+            {/* Hesap Bilgileri */}
+            <Card className="bg-card/60 backdrop-blur-xl border-border/50 shadow-xl animate-scale-in hover:shadow-2xl transition-all duration-300" style={{ animationDelay: '0.3s' }}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <User className="w-5 h-5 text-primary" />
+                  Hesap Bilgileri
+                </CardTitle>
+                <CardDescription>Kullanıcı hesabı ve profil bilgileri</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="p-4 bg-gradient-to-r from-primary/10 to-purple-500/10 rounded-xl border border-primary/20 space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground">Kullanıcı Adı:</span>
+                    <span className="font-semibold text-primary">{user?.username}</span>
+                  </div>
+                  <Separator className="bg-border/30" />
+                  <div className="flex justify-between items-center">
+                    <span className="text-muted-foreground">Hesap Türü:</span>
+                    <span className="font-semibold">{user?.isAdmin ? '👑 Admin' : '👤 Kullanıcı'}</span>
+                  </div>
+                </div>
 
-              {/* Veri Dışa Aktarma */}
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={handleExportData}
-                disabled={isExporting}
-              >
-                <Download className="mr-2 h-4 w-4" />
-                {isExporting ? 'Dışa Aktarılıyor...' : 'Tüm Verilerimi İndir (JSON)'}
-              </Button>
-              <p className="text-xs text-muted-foreground text-center">
-                KVKK Madde 11 ve GDPR Madde 20 kapsamında veri taşınabilirlik hakkınız
-              </p>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive" className="w-full group hover:shadow-lg hover:shadow-destructive/25 transition-all duration-300">
+                      <Trash2 className="mr-2 h-4 w-4 group-hover:animate-bounce" />
+                      Hesabı Sil
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent className="bg-card/95 backdrop-blur-xl border-border/50">
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Hesabınızı silmek istediğinizden emin misiniz?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        Bu işlem geri alınamaz. Tüm verileriniz, sohbet geçmişiniz ve ayarlarınız kalıcı olarak silinecektir.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>İptal</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={async () => {
+                          await deleteAccount();
+                          toast({ title: "Hesap silindi", description: "Hesabınız başarıyla silindi." });
+                          navigate('/');
+                        }}
+                        className="bg-destructive hover:bg-destructive/90"
+                      >
+                        Evet, Sil
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </CardContent>
+            </Card>
 
-              <Separator />
-
-              {/* Kalıcı Silme */}
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button variant="destructive" className="w-full">
-                    <AlertTriangle className="mr-2 h-4 w-4" />
-                    Tüm Verileri Kalıcı Olarak Sil
+            {/* Çerez ve Gizlilik */}
+            <Card className="bg-card/60 backdrop-blur-xl border-border/50 shadow-xl animate-scale-in hover:shadow-2xl transition-all duration-300" style={{ animationDelay: '0.4s' }}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Cookie className="w-5 h-5 text-primary" />
+                  Çerez ve Gizlilik
+                </CardTitle>
+                <CardDescription>KVKK ve GDPR uyumlu çerez tercihleri</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="p-4 bg-secondary/30 rounded-xl space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Shield className="w-4 h-4 text-muted-foreground" />
+                      <span className="text-sm">Analitik Çerezleri</span>
+                    </div>
+                    <span className={`text-sm font-medium px-2 py-1 rounded-full ${
+                      cookieConsent === 'accepted' ? 'bg-green-500/20 text-green-500' : 
+                      cookieConsent === 'rejected' ? 'bg-red-500/20 text-red-500' : 
+                      'bg-muted text-muted-foreground'
+                    }`}>
+                      {cookieConsent === 'accepted' ? '✓ Kabul' : cookieConsent === 'rejected' ? '✕ Red' : '○ Belirsiz'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Bu site, deneyiminizi geliştirmek için Google Analytics kullanmaktadır.
+                  </p>
+                </div>
+                
+                <div className="flex gap-2">
+                  <Button
+                    variant={cookieConsent === 'accepted' ? 'default' : 'outline'}
+                    className="flex-1 transition-all duration-300"
+                    onClick={() => {
+                      localStorage.setItem('cookie-consent', 'accepted');
+                      setCookieConsent('accepted');
+                      toast({ title: "Tercih Kaydedildi", description: "Analitik çerezleri etkinleştirildi." });
+                      setTimeout(() => window.location.reload(), 500);
+                    }}
+                  >
+                    Kabul Et
                   </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle className="flex items-center gap-2 text-destructive">
-                      <AlertTriangle className="w-5 h-5" />
-                      Kalıcı Silme Uyarısı
-                    </AlertDialogTitle>
-                    <AlertDialogDescription className="space-y-2">
-                      <p>Bu işlem GERİ ALINAMAZ. Aşağıdaki veriler kalıcı olarak silinecektir:</p>
-                      <ul className="list-disc list-inside text-sm space-y-1">
-                        <li>Tüm sohbet geçmişi</li>
-                        <li>Favoriler ve kaydedilen mesajlar</li>
-                        <li>Ayarlar ve tercihler</li>
-                        <li>Oturum bilgileri</li>
-                      </ul>
-                      <p className="font-semibold mt-2">Bu işlemi onaylıyor musunuz?</p>
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>İptal</AlertDialogCancel>
-                    <AlertDialogAction
-                      onClick={handleClearAllData}
-                      disabled={isDeleting}
-                      className="bg-destructive hover:bg-destructive/90"
-                    >
-                      {isDeleting ? 'Siliniyor...' : 'Evet, Tümünü Sil'}
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-              <p className="text-xs text-muted-foreground text-center">
-                KVKK Madde 11 ve GDPR Madde 17 kapsamında silme hakkınız (Unutulma Hakkı)
-              </p>
-            </CardContent>
-          </Card>
+                  <Button
+                    variant={cookieConsent === 'rejected' ? 'destructive' : 'outline'}
+                    className="flex-1 transition-all duration-300"
+                    onClick={() => {
+                      localStorage.setItem('cookie-consent', 'rejected');
+                      setCookieConsent('rejected');
+                      toast({ title: "Tercih Kaydedildi", description: "Analitik çerezleri devre dışı." });
+                    }}
+                  >
+                    Reddet
+                  </Button>
+                </div>
 
-          {/* Veri Yönetimi */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Ayar Yönetimi</CardTitle>
-              <CardDescription>Uygulama ayarlarını yönetin</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={() => {
-                  localStorage.removeItem('yanlik_settings');
-                  toast({
-                    title: "Ayarlar sıfırlandı",
-                    description: "Sayfa yeniden yüklenecek.",
-                  });
-                  setTimeout(() => window.location.reload(), 1000);
-                }}
-              >
-                Ayarları Sıfırla
-              </Button>
-            </CardContent>
-          </Card>
+                <Separator className="bg-border/30" />
 
-          {/* Hızlı Linkler */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Hızlı Linkler</CardTitle>
-              <CardDescription>Önemli sayfalara hızlı erişim</CardDescription>
-            </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-2">
-              <Button variant="outline" size="sm" onClick={() => navigate('/privacy')}>
-                Gizlilik Politikası
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => navigate('/terms')}>
-                Kullanım Şartları
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => navigate('/licenses')}>
-                Açık Kaynak Lisanslar
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => navigate('/faq')}>
-                SSS
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => navigate('/status')}>
-                Sistem Durumu
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => navigate('/developer')}>
-                Geliştirici
-              </Button>
-            </CardContent>
-          </Card>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-secondary/30 hover:bg-secondary/50 transition-all duration-300">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="ipMasking" className="flex items-center gap-2 cursor-pointer">
+                      <Shield className="w-4 h-4" />
+                      IP Adresi Gizleme
+                    </Label>
+                    <p className="text-xs text-muted-foreground">IP adresiniz Analytics'e gönderilmez</p>
+                  </div>
+                  <Switch id="ipMasking" checked={ipMasking} onCheckedChange={setIpMasking} />
+                </div>
+
+                <div className="flex items-center justify-between p-3 rounded-xl bg-secondary/30 hover:bg-secondary/50 transition-all duration-300">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="anonymousMode" className="cursor-pointer">Anonim Analiz Modu</Label>
+                    <p className="text-xs text-muted-foreground">Sadece teknik hata takibi</p>
+                  </div>
+                  <Switch id="anonymousMode" checked={anonymousMode} onCheckedChange={setAnonymousMode} />
+                </div>
+                
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full text-muted-foreground hover:text-primary transition-all duration-300"
+                  onClick={() => navigate('/privacy')}
+                >
+                  Gizlilik Politikasını Görüntüle →
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* KVKK/GDPR Veri Yönetimi */}
+            <Card className="bg-card/60 backdrop-blur-xl border-border/50 shadow-xl animate-scale-in hover:shadow-2xl transition-all duration-300" style={{ animationDelay: '0.5s' }}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Database className="w-5 h-5 text-primary" />
+                  KVKK/GDPR Veri Yönetimi
+                </CardTitle>
+                <CardDescription>Kişisel verilerinizi yönetin ve dışa aktarın</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="p-4 bg-gradient-to-r from-primary/10 to-cyan-500/10 border border-primary/20 rounded-xl space-y-2">
+                  <p className="text-sm font-medium flex items-center gap-2">
+                    <Shield className="w-4 h-4 text-primary" />
+                    Veri Yerelliği Garantisi
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Tüm verileriniz yalnızca cihazınızda saklanır. Hiçbir veri bulutta depolanmaz.
+                  </p>
+                </div>
+
+                <Button
+                  variant="outline"
+                  className="w-full hover:bg-primary/10 hover:border-primary transition-all duration-300 group"
+                  onClick={handleExportData}
+                  disabled={isExporting}
+                >
+                  <Download className="mr-2 h-4 w-4 group-hover:animate-bounce" />
+                  {isExporting ? 'Dışa Aktarılıyor...' : 'Tüm Verilerimi İndir (JSON)'}
+                </Button>
+                <p className="text-xs text-muted-foreground text-center">
+                  KVKK Madde 11 ve GDPR Madde 20 kapsamında veri taşınabilirlik hakkınız
+                </p>
+
+                <Separator className="bg-border/30" />
+
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive" className="w-full group hover:shadow-lg hover:shadow-destructive/25 transition-all duration-300">
+                      <AlertTriangle className="mr-2 h-4 w-4 group-hover:animate-pulse" />
+                      Tüm Verileri Kalıcı Olarak Sil
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent className="bg-card/95 backdrop-blur-xl border-border/50">
+                    <AlertDialogHeader>
+                      <AlertDialogTitle className="flex items-center gap-2 text-destructive">
+                        <AlertTriangle className="w-5 h-5" />
+                        Kalıcı Silme Uyarısı
+                      </AlertDialogTitle>
+                      <AlertDialogDescription className="space-y-2">
+                        <p>Bu işlem GERİ ALINAMAZ. Aşağıdaki veriler kalıcı olarak silinecektir:</p>
+                        <ul className="list-disc list-inside text-sm space-y-1 ml-2">
+                          <li>Tüm sohbet geçmişi</li>
+                          <li>Favoriler ve kaydedilen mesajlar</li>
+                          <li>Ayarlar ve tercihler</li>
+                          <li>Oturum bilgileri</li>
+                        </ul>
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>İptal</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={handleClearAllData}
+                        disabled={isDeleting}
+                        className="bg-destructive hover:bg-destructive/90"
+                      >
+                        {isDeleting ? 'Siliniyor...' : 'Evet, Tümünü Sil'}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+                <p className="text-xs text-muted-foreground text-center">
+                  KVKK Madde 11 ve GDPR Madde 17 - Unutulma Hakkı
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Hızlı Linkler */}
+            <Card className="bg-gradient-to-br from-primary/10 via-card/60 to-purple-500/10 backdrop-blur-xl border-primary/20 shadow-xl animate-scale-in" style={{ animationDelay: '0.6s' }}>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                  Hızlı Linkler
+                </CardTitle>
+                <CardDescription>Önemli sayfalara hızlı erişim</CardDescription>
+              </CardHeader>
+              <CardContent className="grid grid-cols-2 gap-3">
+                {[
+                  { path: '/privacy', label: 'Gizlilik Politikası' },
+                  { path: '/terms', label: 'Kullanım Şartları' },
+                  { path: '/licenses', label: 'Açık Kaynak' },
+                  { path: '/faq', label: 'SSS' },
+                  { path: '/status', label: 'Sistem Durumu' },
+                  { path: '/developer', label: 'Geliştirici' },
+                ].map((link) => (
+                  <Button
+                    key={link.path}
+                    variant="outline"
+                    size="sm"
+                    onClick={() => navigate(link.path)}
+                    className="hover:bg-primary/10 hover:border-primary hover:scale-105 transition-all duration-300"
+                  >
+                    {link.label}
+                  </Button>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </div>
