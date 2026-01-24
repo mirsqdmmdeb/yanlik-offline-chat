@@ -2,12 +2,13 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { ArrowLeft, HelpCircle, MessageCircle, Shield, Zap, Database, Mic } from 'lucide-react';
+import { ArrowLeft, HelpCircle, MessageCircle, Shield, Zap, Database, Mic, Sparkles } from 'lucide-react';
 
 const FAQ_ITEMS = [
   {
     category: 'Genel',
     icon: HelpCircle,
+    gradient: 'from-blue-500 to-cyan-500',
     questions: [
       {
         q: 'Yanlik nedir?',
@@ -30,6 +31,7 @@ const FAQ_ITEMS = [
   {
     category: 'Gizlilik & Güvenlik',
     icon: Shield,
+    gradient: 'from-green-500 to-emerald-500',
     questions: [
       {
         q: 'Verilerim nerede saklanıyor?',
@@ -52,6 +54,7 @@ const FAQ_ITEMS = [
   {
     category: 'Özellikler',
     icon: Zap,
+    gradient: 'from-yellow-500 to-orange-500',
     questions: [
       {
         q: 'Hangi konularda yardımcı olabilir?',
@@ -74,6 +77,7 @@ const FAQ_ITEMS = [
   {
     category: 'Sesli Asistan',
     icon: Mic,
+    gradient: 'from-purple-500 to-pink-500',
     questions: [
       {
         q: 'Sesli komut nasıl kullanılır?',
@@ -92,6 +96,7 @@ const FAQ_ITEMS = [
   {
     category: 'Teknik',
     icon: Database,
+    gradient: 'from-cyan-500 to-blue-500',
     questions: [
       {
         q: 'İnternet olmadan çalışır mı?',
@@ -117,63 +122,102 @@ const FAQ = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 p-4">
-      <div className="mx-auto max-w-4xl">
-        <Button variant="ghost" onClick={() => navigate(-1)} className="mb-4">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Geri
-        </Button>
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5 relative overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 -left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-1/4 -right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+        <div className="absolute top-3/4 left-1/3 w-[300px] h-[300px] bg-cyan-500/5 rounded-full blur-3xl animate-pulse-glow" />
+      </div>
 
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center">
-            <MessageCircle className="w-6 h-6 text-white" />
+      <div className="relative z-10 p-4">
+        <div className="mx-auto max-w-4xl">
+          <Button 
+            variant="ghost" 
+            onClick={() => navigate(-1)} 
+            className="mb-6 hover:bg-primary/10 transition-all duration-300 animate-fade-in"
+          >
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Geri
+          </Button>
+
+          {/* Header */}
+          <div className="flex items-center gap-4 mb-8 animate-fade-in">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary via-primary/80 to-purple-600 flex items-center justify-center shadow-lg shadow-primary/25 animate-pulse-glow">
+              <MessageCircle className="w-8 h-8 text-white" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">Sıkça Sorulan Sorular</h1>
+              <p className="text-muted-foreground">Yanlik hakkında merak edilenler</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-3xl font-bold">Sıkça Sorulan Sorular</h1>
-            <p className="text-muted-foreground">Yanlik hakkında merak edilenler</p>
+
+          <div className="space-y-6">
+            {FAQ_ITEMS.map((category, categoryIdx) => {
+              const Icon = category.icon;
+              return (
+                <Card 
+                  key={category.category} 
+                  className="bg-card/60 backdrop-blur-xl border-border/50 shadow-xl hover:shadow-2xl transition-all duration-300 animate-scale-in"
+                  style={{ animationDelay: `${categoryIdx * 0.1}s` }}
+                >
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-3 text-lg">
+                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${category.gradient} flex items-center justify-center shadow-lg`}>
+                        <Icon className="w-5 h-5 text-white" />
+                      </div>
+                      {category.category}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Accordion type="single" collapsible className="w-full">
+                      {category.questions.map((item, idx) => (
+                        <AccordionItem 
+                          key={idx} 
+                          value={`${category.category}-${idx}`}
+                          className="border-border/30"
+                        >
+                          <AccordionTrigger className="text-left hover:text-primary transition-colors py-4">
+                            <span className="flex items-center gap-2">
+                              <div className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${category.gradient}`} />
+                              {item.q}
+                            </span>
+                          </AccordionTrigger>
+                          <AccordionContent className="text-muted-foreground pl-4 pb-4">
+                            {item.a}
+                          </AccordionContent>
+                        </AccordionItem>
+                      ))}
+                    </Accordion>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
-        </div>
 
-        <div className="space-y-6">
-          {FAQ_ITEMS.map((category) => {
-            const Icon = category.icon;
-            return (
-              <Card key={category.category} className="bg-card/80 backdrop-blur-sm border-border/50">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg">
-                    <Icon className="w-5 h-5 text-primary" />
-                    {category.category}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <Accordion type="single" collapsible className="w-full">
-                    {category.questions.map((item, idx) => (
-                      <AccordionItem key={idx} value={`${category.category}-${idx}`}>
-                        <AccordionTrigger className="text-left">
-                          {item.q}
-                        </AccordionTrigger>
-                        <AccordionContent className="text-muted-foreground">
-                          {item.a}
-                        </AccordionContent>
-                      </AccordionItem>
-                    ))}
-                  </Accordion>
-                </CardContent>
-              </Card>
-            );
-          })}
+          {/* CTA Card */}
+          <Card className="mt-8 bg-gradient-to-r from-primary/10 via-purple-500/10 to-cyan-500/10 border-primary/20 backdrop-blur-xl shadow-xl animate-fade-in">
+            <CardContent className="pt-6">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-purple-600 flex items-center justify-center animate-pulse-glow">
+                    <Sparkles className="w-6 h-6 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-medium">Sorunuz burada yok mu?</p>
+                    <p className="text-sm text-muted-foreground">Yanlik'e doğrudan sorabilirsiniz</p>
+                  </div>
+                </div>
+                <Button 
+                  onClick={() => navigate('/chat')}
+                  className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 shadow-lg shadow-primary/25 hover:shadow-xl hover:scale-105 transition-all duration-300"
+                >
+                  Yanlik'e Sor
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </div>
-
-        <Card className="mt-6 bg-primary/5 border-primary/20">
-          <CardContent className="pt-6 text-center">
-            <p className="text-muted-foreground mb-4">
-              Sorunuz burada yok mu?
-            </p>
-            <Button onClick={() => navigate('/chat')}>
-              Yanlik'e Sor
-            </Button>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );
