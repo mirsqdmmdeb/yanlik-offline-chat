@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { User, Bot, Copy, Check, Star, Volume2, VolumeX, ThumbsUp, ThumbsDown, Flag, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -18,22 +18,22 @@ interface ChatMessageProps {
   isLastAssistant?: boolean;
   isFavorite: boolean;
   isSpeaking: boolean;
-  copiedIndex: number | null;
+  isCopied: boolean;
   onCopy: (content: string, index: number) => void;
   onAddFavorite: (message: Message) => void;
   onSpeak: (content: string) => void;
-  onFeedback: (index: number, feedback: 'positive' | 'negative') => void;
+  onFeedback: (message: Message, index: number, feedback: 'positive' | 'negative') => void;
   onReport: (message: Message) => void;
   onRegenerate?: () => void;
 }
 
-const ChatMessage = ({
+const ChatMessage = memo(({
   message,
   index,
   isLastAssistant,
   isFavorite,
   isSpeaking,
-  copiedIndex,
+  isCopied,
   onCopy,
   onAddFavorite,
   onSpeak,
@@ -114,7 +114,7 @@ const ChatMessage = ({
             onClick={() => onCopy(message.content, index)}
             title="Kopyala"
           >
-            {copiedIndex === index ? (
+            {isCopied ? (
               <Check className="h-3 w-3 text-green-500" />
             ) : (
               <Copy className="h-3 w-3" />
@@ -161,7 +161,7 @@ const ChatMessage = ({
                   "h-6 w-6 rounded-md hover:bg-green-500/10",
                   message.feedback === 'positive' && "text-green-500"
                 )}
-                onClick={() => onFeedback(index, 'positive')}
+                onClick={() => onFeedback(message, index, 'positive')}
                 title="Faydalı"
               >
                 <ThumbsUp className={cn(
@@ -176,7 +176,7 @@ const ChatMessage = ({
                   "h-6 w-6 rounded-md hover:bg-red-500/10",
                   message.feedback === 'negative' && "text-red-500"
                 )}
-                onClick={() => onFeedback(index, 'negative')}
+                onClick={() => onFeedback(message, index, 'negative')}
                 title="Faydasız"
               >
                 <ThumbsDown className={cn(
@@ -214,6 +214,8 @@ const ChatMessage = ({
       </div>
     </div>
   );
-};
+});
+
+ChatMessage.displayName = 'ChatMessage';
 
 export default ChatMessage;
