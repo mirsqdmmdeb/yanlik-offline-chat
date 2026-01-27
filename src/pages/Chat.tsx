@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -72,7 +72,7 @@ const Chat = () => {
 
   // Get current conversation messages
   const currentConversation = conversations.find(c => c.id === currentConversationId);
-  const messages = currentConversation?.messages || [];
+  const messages = useMemo(() => currentConversation?.messages || [], [currentConversation]);
 
   // Hassas veri kontrolü
   const checkSensitiveData = (text: string): string | null => {
@@ -275,16 +275,17 @@ const Chat = () => {
     }
   };
 
-  const handleSpeakMessage = (content: string) => {
+  const handleSpeakMessage = useCallback((content: string) => {
     if (isSpeaking) {
       stopSpeaking();
     } else {
+      // eslint-disable-next-line no-useless-escape
       const cleanText = content.replace(/[#*`_\[\]()]/g, '').replace(/\n+/g, '. ');
       speak(cleanText);
     }
-  };
+  }, [isSpeaking, stopSpeaking, speak]);
 
-  const handleAddFavorite = (message: Message) => {
+  const handleAddFavorite = useCallback((message: Message) => {
     if (isFavorite(message.content, message.timestamp)) {
       toast({ title: 'Zaten Favorilerde', description: 'Bu mesaj zaten favorilerinizde.' });
       return;
@@ -293,9 +294,9 @@ const Chat = () => {
     addFavorite({ content: message.content, role: message.role, timestamp: message.timestamp });
     analytics.favoriteAdded();
     toast({ title: 'Favorilere Eklendi', description: 'Mesaj favorilerinize kaydedildi.' });
-  };
+  }, [isFavorite, addFavorite, toast]);
 
-  const handleFeedback = (messageIndex: number, feedback: 'positive' | 'negative') => {
+  const handleFeedback = useCallback((messageIndex: number, feedback: 'positive' | 'negative') => {
     setConversations(prev => prev.map(c => {
       if (c.id === currentConversationId) {
         return {
@@ -318,19 +319,19 @@ const Chat = () => {
       title: feedback === 'positive' ? '👍 Teşekkürler!' : '👎 Geri bildirim alındı',
       description: feedback === 'positive' ? 'Olumlu geri bildiriminiz için teşekkürler.' : 'Daha iyi olmak için çalışacağız.',
     });
-  };
+  }, [currentConversationId, messages, toast]);
 
-  const handleCopyMessage = (content: string, index: number) => {
+  const handleCopyMessage = useCallback((content: string, index: number) => {
     navigator.clipboard.writeText(content);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
     toast({ title: 'Kopyalandı', description: 'Mesaj panoya kopyalandı.' });
-  };
+  }, [toast]);
 
-  const handleReportAbuse = (message: Message) => {
+  const handleReportAbuse = useCallback((message: Message) => {
     setReportingMessage(message);
     setShowAbuseReport(true);
-  };
+  }, []);
 
   const clearChat = () => {
     if (!currentConversationId) return;
