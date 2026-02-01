@@ -275,16 +275,16 @@ const Chat = () => {
     }
   };
 
-  const handleSpeakMessage = (content: string) => {
+  const handleSpeakMessage = useCallback((content: string) => {
     if (isSpeaking) {
       stopSpeaking();
     } else {
       const cleanText = content.replace(/[#*`_\[\]()]/g, '').replace(/\n+/g, '. ');
       speak(cleanText);
     }
-  };
+  }, [isSpeaking, stopSpeaking, speak]);
 
-  const handleAddFavorite = (message: Message) => {
+  const handleAddFavorite = useCallback((message: Message) => {
     if (isFavorite(message.content, message.timestamp)) {
       toast({ title: 'Zaten Favorilerde', description: 'Bu mesaj zaten favorilerinizde.' });
       return;
@@ -293,9 +293,9 @@ const Chat = () => {
     addFavorite({ content: message.content, role: message.role, timestamp: message.timestamp });
     analytics.favoriteAdded();
     toast({ title: 'Favorilere Eklendi', description: 'Mesaj favorilerinize kaydedildi.' });
-  };
+  }, [isFavorite, addFavorite, toast]);
 
-  const handleFeedback = (messageIndex: number, feedback: 'positive' | 'negative') => {
+  const handleFeedback = useCallback((messageIndex: number, feedback: 'positive' | 'negative') => {
     setConversations(prev => prev.map(c => {
       if (c.id === currentConversationId) {
         return {
@@ -306,31 +306,64 @@ const Chat = () => {
       return c;
     }));
     
-    const feedbackData = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
-    feedbackData.push({
-      messageContent: messages[messageIndex].content.substring(0, 100),
-      feedback,
-      timestamp: new Date().toISOString(),
-    });
-    localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackData));
+    // We need messages array here, but passing it as dependency would break memoization when messages update.
+    // Ideally, we should pass message content directly or fetch it from prev state if we had stable IDs.
+    // However, since we're inside Chat component, we can use the messages from current scope, but that changes on every render.
+    // Wait, if we use messages in dependency, useCallback updates on every message change.
+    // This defeats the purpose of memo for other messages that didn't change.
+    // BUT, handleFeedback is specific to a messageIndex.
+
+    // Actually, ChatMessage receives `onFeedback` which takes (index, feedback).
+    // If handleFeedback changes, ALL ChatMessages re-render.
+
+    // To solve this properly, we need to avoid using `messages` in the closure if possible, or use a ref.
+    // But for now, let's look at what `handleFeedback` does. It uses `messages[messageIndex]`.
+
+    // We can get the message from the setConversations updater if we search for it?
+    // Or we can just let it update.
+
+    // If we want to truly optimize, we should probably pass the message itself to onFeedback?
+    // No, onFeedback takes index.
+
+    // Let's use a Ref for messages to avoid dependency? No that's hacky.
+
+    // Let's just wrap it for now, even if it updates when messages change, it's better than updating on every render (e.g. typing input).
+    // Note: `messages` changes when we type? No, `messages` is from `currentConversation`.
+    // `currentConversation` updates when `conversations` updates.
+    // `conversations` updates when we type? NO. `input` state is separate.
+    // `conversations` updates when we submit or stream.
+
+    // So wrapping in useCallback IS effective because it prevents re-creation when `input` changes!
+    // `messages` only changes when a message is added or modified.
+
+    const message = messages[messageIndex];
+    if (message) {
+        const feedbackData = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
+        feedbackData.push({
+        messageContent: message.content.substring(0, 100),
+        feedback,
+        timestamp: new Date().toISOString(),
+        });
+        localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackData));
+    }
     
     toast({
       title: feedback === 'positive' ? '👍 Teşekkürler!' : '👎 Geri bildirim alındı',
       description: feedback === 'positive' ? 'Olumlu geri bildiriminiz için teşekkürler.' : 'Daha iyi olmak için çalışacağız.',
     });
-  };
+  }, [currentConversationId, messages, toast]);
 
-  const handleCopyMessage = (content: string, index: number) => {
+  const handleCopyMessage = useCallback((content: string, index: number) => {
     navigator.clipboard.writeText(content);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
     toast({ title: 'Kopyalandı', description: 'Mesaj panoya kopyalandı.' });
-  };
+  }, [toast]);
 
-  const handleReportAbuse = (message: Message) => {
+  const handleReportAbuse = useCallback((message: Message) => {
     setReportingMessage(message);
     setShowAbuseReport(true);
-  };
+  }, []);
 
   const clearChat = () => {
     if (!currentConversationId) return;
