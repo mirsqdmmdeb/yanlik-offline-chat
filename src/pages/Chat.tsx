@@ -275,16 +275,18 @@ const Chat = () => {
     }
   };
 
-  const handleSpeakMessage = (content: string) => {
+  // Performance Optimization: Wrap event handlers in useCallback to ensure stable function references.
+  // This prevents unnecessary re-renders of the memoized ChatMessage components when parent state (like 'input') changes.
+  const handleSpeakMessage = useCallback((content: string) => {
     if (isSpeaking) {
       stopSpeaking();
     } else {
       const cleanText = content.replace(/[#*`_\[\]()]/g, '').replace(/\n+/g, '. ');
       speak(cleanText);
     }
-  };
+  }, [isSpeaking, speak, stopSpeaking]);
 
-  const handleAddFavorite = (message: Message) => {
+  const handleAddFavorite = useCallback((message: Message) => {
     if (isFavorite(message.content, message.timestamp)) {
       toast({ title: 'Zaten Favorilerde', description: 'Bu mesaj zaten favorilerinizde.' });
       return;
@@ -293,9 +295,9 @@ const Chat = () => {
     addFavorite({ content: message.content, role: message.role, timestamp: message.timestamp });
     analytics.favoriteAdded();
     toast({ title: 'Favorilere Eklendi', description: 'Mesaj favorilerinize kaydedildi.' });
-  };
+  }, [isFavorite, addFavorite, toast]);
 
-  const handleFeedback = (messageIndex: number, feedback: 'positive' | 'negative') => {
+  const handleFeedback = useCallback((messageIndex: number, feedback: 'positive' | 'negative') => {
     setConversations(prev => prev.map(c => {
       if (c.id === currentConversationId) {
         return {
@@ -306,9 +308,22 @@ const Chat = () => {
       return c;
     }));
     
+    // We need to access messages[messageIndex] here.
+    // Since this callback is dependent on 'messages', it will update when messages change (e.g. new message added).
+    // However, it will remain stable when 'input' changes, which is the main goal.
+    // NOTE: accessing state inside callback without dependency is tricky if we want latest values,
+    // but here we are using setConversations(functional update) which is fine for the state update.
+    // BUT we need 'messages' for local storage logging.
+    // If we include 'messages' in dependency array, this callback updates whenever messages change.
+    // This is acceptable because adding a message *should* trigger re-renders.
+    // Typing in the input box does NOT change 'messages'.
+
+    const currentMessage = messages[messageIndex];
+    if (!currentMessage) return;
+
     const feedbackData = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
     feedbackData.push({
-      messageContent: messages[messageIndex].content.substring(0, 100),
+      messageContent: currentMessage.content.substring(0, 100),
       feedback,
       timestamp: new Date().toISOString(),
     });
@@ -318,19 +333,19 @@ const Chat = () => {
       title: feedback === 'positive' ? '👍 Teşekkürler!' : '👎 Geri bildirim alındı',
       description: feedback === 'positive' ? 'Olumlu geri bildiriminiz için teşekkürler.' : 'Daha iyi olmak için çalışacağız.',
     });
-  };
+  }, [currentConversationId, messages, toast]);
 
-  const handleCopyMessage = (content: string, index: number) => {
+  const handleCopyMessage = useCallback((content: string, index: number) => {
     navigator.clipboard.writeText(content);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
     toast({ title: 'Kopyalandı', description: 'Mesaj panoya kopyalandı.' });
-  };
+  }, [toast]);
 
-  const handleReportAbuse = (message: Message) => {
+  const handleReportAbuse = useCallback((message: Message) => {
     setReportingMessage(message);
     setShowAbuseReport(true);
-  };
+  }, []);
 
   const clearChat = () => {
     if (!currentConversationId) return;
