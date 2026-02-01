@@ -1,0 +1,3 @@
+## 2024-05-23 - ReactMarkdown Performance Pitfall
+**Learning:** `react-markdown` (and similar libraries) accepts a `components` prop. If this object is defined inline in the render method, it is a new reference on every render. This causes `react-markdown` to treat every custom component as "new", forcing a full unmount/remount of the entire markdown tree on every render.
+**Action:** Always hoist `components`, `remarkPlugins`, and `rehypePlugins` outside the component or wrap them in `useMemo` / `useState` to ensure referential stability. This is critical for streaming text interfaces where re-renders are frequent.

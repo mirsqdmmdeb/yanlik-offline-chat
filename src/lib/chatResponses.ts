@@ -26,7 +26,7 @@ const isQuestion = (text: string): boolean => {
 const evaluateExpression = (expr: string): number | null => {
   try {
     // Clean the expression
-    let cleaned = expr
+    const cleaned = expr
       .replace(/x/gi, '*')
       .replace(/×/g, '*')
       .replace(/÷/g, '/')
