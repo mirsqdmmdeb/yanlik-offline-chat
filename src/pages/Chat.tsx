@@ -38,6 +38,8 @@ interface Conversation {
 const STORAGE_KEY = 'yanlik_conversations';
 const FEEDBACK_KEY = 'yanlik_message_feedback';
 
+const EMPTY_MESSAGES: Message[] = [];
+
 // Hassas veri kalıpları
 const SENSITIVE_PATTERNS = [
   { pattern: /\b\d{11}\b/g, name: 'T.C. Kimlik No', description: '11 haneli kimlik numarası tespit edildi' },
@@ -72,7 +74,7 @@ const Chat = () => {
 
   // Get current conversation messages
   const currentConversation = conversations.find(c => c.id === currentConversationId);
-  const messages = currentConversation?.messages || [];
+  const messages = currentConversation?.messages || EMPTY_MESSAGES;
 
   // Hassas veri kontrolü
   const checkSensitiveData = (text: string): string | null => {
@@ -246,7 +248,7 @@ const Chat = () => {
       setIsTyping(false);
       
       if (autoSpeak) {
-        const cleanText = response.replace(/[#*`_\[\]()]/g, '').replace(/\n+/g, '. ');
+      const cleanText = response.replace(/[#*`_[\]()]/g, '').replace(/\n+/g, '. ');
         speak(cleanText);
       }
     }, thinkingTime);
@@ -275,16 +277,16 @@ const Chat = () => {
     }
   };
 
-  const handleSpeakMessage = (content: string) => {
+  const handleSpeakMessage = useCallback((content: string) => {
     if (isSpeaking) {
       stopSpeaking();
     } else {
-      const cleanText = content.replace(/[#*`_\[\]()]/g, '').replace(/\n+/g, '. ');
+      const cleanText = content.replace(/[#*`_[\]()]/g, '').replace(/\n+/g, '. ');
       speak(cleanText);
     }
-  };
+  }, [isSpeaking, speak, stopSpeaking]);
 
-  const handleAddFavorite = (message: Message) => {
+  const handleAddFavorite = useCallback((message: Message) => {
     if (isFavorite(message.content, message.timestamp)) {
       toast({ title: 'Zaten Favorilerde', description: 'Bu mesaj zaten favorilerinizde.' });
       return;
@@ -293,9 +295,9 @@ const Chat = () => {
     addFavorite({ content: message.content, role: message.role, timestamp: message.timestamp });
     analytics.favoriteAdded();
     toast({ title: 'Favorilere Eklendi', description: 'Mesaj favorilerinize kaydedildi.' });
-  };
+  }, [isFavorite, addFavorite, toast]);
 
-  const handleFeedback = (messageIndex: number, feedback: 'positive' | 'negative') => {
+  const handleFeedback = useCallback((messageIndex: number, feedback: 'positive' | 'negative') => {
     setConversations(prev => prev.map(c => {
       if (c.id === currentConversationId) {
         return {
@@ -308,7 +310,7 @@ const Chat = () => {
     
     const feedbackData = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
     feedbackData.push({
-      messageContent: messages[messageIndex].content.substring(0, 100),
+      messageContent: messages[messageIndex]?.content.substring(0, 100) || '',
       feedback,
       timestamp: new Date().toISOString(),
     });
@@ -318,19 +320,19 @@ const Chat = () => {
       title: feedback === 'positive' ? '👍 Teşekkürler!' : '👎 Geri bildirim alındı',
       description: feedback === 'positive' ? 'Olumlu geri bildiriminiz için teşekkürler.' : 'Daha iyi olmak için çalışacağız.',
     });
-  };
+  }, [currentConversationId, messages, toast]);
 
-  const handleCopyMessage = (content: string, index: number) => {
+  const handleCopyMessage = useCallback((content: string, index: number) => {
     navigator.clipboard.writeText(content);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
     toast({ title: 'Kopyalandı', description: 'Mesaj panoya kopyalandı.' });
-  };
+  }, [toast]);
 
-  const handleReportAbuse = (message: Message) => {
+  const handleReportAbuse = useCallback((message: Message) => {
     setReportingMessage(message);
     setShowAbuseReport(true);
-  };
+  }, []);
 
   const clearChat = () => {
     if (!currentConversationId) return;
