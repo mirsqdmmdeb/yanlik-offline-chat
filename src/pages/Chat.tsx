@@ -37,6 +37,7 @@ interface Conversation {
 
 const STORAGE_KEY = 'yanlik_conversations';
 const FEEDBACK_KEY = 'yanlik_message_feedback';
+const EMPTY_MESSAGES: Message[] = [];
 
 // Hassas veri kalıpları
 const SENSITIVE_PATTERNS = [
@@ -72,7 +73,7 @@ const Chat = () => {
 
   // Get current conversation messages
   const currentConversation = conversations.find(c => c.id === currentConversationId);
-  const messages = currentConversation?.messages || [];
+  const messages = currentConversation?.messages || EMPTY_MESSAGES;
 
   // Hassas veri kontrolü
   const checkSensitiveData = (text: string): string | null => {
@@ -246,7 +247,7 @@ const Chat = () => {
       setIsTyping(false);
       
       if (autoSpeak) {
-        const cleanText = response.replace(/[#*`_\[\]()]/g, '').replace(/\n+/g, '. ');
+        const cleanText = response.replace(/[#*`_[\]()]/g, '').replace(/\n+/g, '. ');
         speak(cleanText);
       }
     }, thinkingTime);
@@ -275,16 +276,16 @@ const Chat = () => {
     }
   };
 
-  const handleSpeakMessage = (content: string) => {
+  const handleSpeakMessage = useCallback((content: string) => {
     if (isSpeaking) {
       stopSpeaking();
     } else {
-      const cleanText = content.replace(/[#*`_\[\]()]/g, '').replace(/\n+/g, '. ');
+      const cleanText = content.replace(/[#*`_[\]()]/g, '').replace(/\n+/g, '. ');
       speak(cleanText);
     }
-  };
+  }, [isSpeaking, stopSpeaking, speak]);
 
-  const handleAddFavorite = (message: Message) => {
+  const handleAddFavorite = useCallback((message: Message) => {
     if (isFavorite(message.content, message.timestamp)) {
       toast({ title: 'Zaten Favorilerde', description: 'Bu mesaj zaten favorilerinizde.' });
       return;
@@ -293,9 +294,9 @@ const Chat = () => {
     addFavorite({ content: message.content, role: message.role, timestamp: message.timestamp });
     analytics.favoriteAdded();
     toast({ title: 'Favorilere Eklendi', description: 'Mesaj favorilerinize kaydedildi.' });
-  };
+  }, [isFavorite, addFavorite, toast]);
 
-  const handleFeedback = (messageIndex: number, feedback: 'positive' | 'negative') => {
+  const handleFeedback = useCallback((messageIndex: number, feedback: 'positive' | 'negative') => {
     setConversations(prev => prev.map(c => {
       if (c.id === currentConversationId) {
         return {
@@ -307,8 +308,26 @@ const Chat = () => {
     }));
     
     const feedbackData = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || '[]');
+    // Note: accessing messages from closure is safe here because this callback
+    // will be recreated if currentConversationId changes (which usually implies messages might change context)
+    // However, during typing, currentConversationId is stable.
+    // Ideally we should use the updated conversation from setConversations but we need to log it now.
+    // For logging purposes, the closure value is acceptable or we should add messages to deps.
+    // If we add messages to deps, we break the optimization.
+    // But wait, we need message content for logging.
+    // Let's rely on the fact that messages array content (for specific index) doesn't change during typing
+    // unless we edit messages (not supported).
+    // Actually, 'messages' array ref changes when a new message is added.
+    // But 'handleFeedback' is for EXISTING messages.
+    // If I add 'messages' to deps, it will update when ANY message is added.
+    // Can we avoid 'messages' dependency?
+    // We can find the message in the 'prev' state of setConversations but that's async/inside setter.
+
+    // Compromise: Add messages to deps. It means typing won't break it (typing doesn't change messages list).
+    // Adding a new message WILL update this handler. That is fine.
+
     feedbackData.push({
-      messageContent: messages[messageIndex].content.substring(0, 100),
+      messageContent: messages[messageIndex]?.content.substring(0, 100) || '',
       feedback,
       timestamp: new Date().toISOString(),
     });
@@ -318,19 +337,19 @@ const Chat = () => {
       title: feedback === 'positive' ? '👍 Teşekkürler!' : '👎 Geri bildirim alındı',
       description: feedback === 'positive' ? 'Olumlu geri bildiriminiz için teşekkürler.' : 'Daha iyi olmak için çalışacağız.',
     });
-  };
+  }, [currentConversationId, messages, toast]);
 
-  const handleCopyMessage = (content: string, index: number) => {
+  const handleCopyMessage = useCallback((content: string, index: number) => {
     navigator.clipboard.writeText(content);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
     toast({ title: 'Kopyalandı', description: 'Mesaj panoya kopyalandı.' });
-  };
+  }, [toast]);
 
-  const handleReportAbuse = (message: Message) => {
+  const handleReportAbuse = useCallback((message: Message) => {
     setReportingMessage(message);
     setShowAbuseReport(true);
-  };
+  }, []);
 
   const clearChat = () => {
     if (!currentConversationId) return;
