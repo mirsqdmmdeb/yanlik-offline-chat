@@ -339,7 +339,7 @@ const getEmoji = (type: string): string => {
 // Hesap makinesi
 const calculate = (expr: string): number | null => {
   try {
-    let cleaned = expr
+    const cleaned = expr
       .replace(/x/gi, '*')
       .replace(/×/g, '*')
       .replace(/÷/g, '/')
@@ -932,7 +932,7 @@ _Üretici: mirsqdmmdevs_`;
   
   // Genel cevap - bağlam farkında
   const previousContext = conversationHistory.slice(-4);
-  let contextHint = '';
+  const contextHint = '';
   
   if (previousContext.length > 0) {
     const lastUserMessage = previousContext.filter(m => m.role === 'user').pop();
